@@ -1,0 +1,285 @@
+Skip to
+content
+Kaggle
+
+Create
+Home
+
+Competitions
+
+Datasets
+
+Models
+
+Benchmarks
+
+Game Arena
+
+Code
+
+Discussions
+
+Learn
+
+More
+
+Your Work
+
+
+Viewed
+
+Deep Past Challenge - Translate Akkadian to English
+
+
+Unicode Fractions vs Decimals: LB Score Unchanged?
+
+
+Incomplete translations
+
+
+Other Public Data
+
+
+How To Handle These Examples
+
+
+Edited
+
+[44/50] AIMO3: Skills optional, Luck required
+
+
+Fork of [44/50] AIMO3: Skills optional, Luck requi
+
+
+Home Credit Risk (0417LGBM)＿RFE_STUDYlASSO
+
+
+th0.15ASCADE1500Surface📜: EP300
+
+
+killerantcrops200＿1500Surface📜: nnUNet train
+
+
+Bookmarks
+
+metric
+
+
+results_LAG1_251
+
+
+drop1150dataset
+
+
+drop1600dataset
+
+
+Jane Street Real-Time Market Data Forecasting
+
+
+View Active Events
+
+Search
+
+Deep Past Initiative · Featured Code Competition · 18 days to go
+
+Submit Prediction
+Deep Past Challenge - Translate Akkadian to English
+Bringing Bronze Age Voices Back to Life – Machine Translation of Old Assyrian Cuneiform
+
+
+Hrithik Reddy · 4th in this Competition · Posted 2 months ago
+Unicode Fractions vs Decimals: LB Score Unchanged?
+Hi everyone, Following the host's comment regarding the hidden test dataset using Unicode fractions (e.g., ½, ⅓, 2 ½) instead of decimals/floats, I implemented a post-processing step to align my model's output with the expected format.
+
+The Context
+In the discussion How To Handle These Examples, the host mentioned:
+
+"The fractions are retained in the hidden test dataset... you will find 2 ½ minas... and NOT 2.5 ma-na."
+My Approach
+I wrote a script to dynamically convert decimal patterns in my predictions to their closest Unicode fraction equivalents (using limit_denominator to catch 0.333... as ⅓). Visually, the script seems to work perfectly on the sample items:
+
+Example 1: 42.33333 ma-na -> 42 ⅓ ma-na
+Example 2: 1.25 GÍN -> 1 ¼ GÍN
+The Issue
+Despite this correction clearly matching the host's description of the ground truth format, my LB score remained exactly the same (to the 4th decimal) compared to the submission with raw floats.
+
+My Code
+Here is the function I used. Is there an edge case I am missing, or is the spacing logic (Integer[space]Fraction vs IntegerFraction) different from what I assumed?
+
+import re
+from fractions import Fraction
+def process_fractions_dynamic(row, target_col="prediction"):
+   text_to_process = row.get(target_col, "")
+   if not isinstance(text_to_process, str):
+       return str(text_to_process)
+   # Standard unicode map
+   fraction_lookup = {
+       (1, 2): "½", (1, 3): "⅓", (2, 3): "⅔",
+       (1, 4): "¼", (3, 4): "¾",
+       (1, 5): "⅕", (2, 5): "⅖", (3, 5): "⅗", (4, 5): "⅘",
+       (1, 6): "⅙", (5, 6): "⅚",
+       (1, 8): "⅛", (3, 8): "⅜", (5, 8): "⅝", (7, 8): "⅞"
+   }
+   def replacer(match):
+       full_str = match.group(0)
+       try:
+           val = float(full_str)
+           integer_part = int(val)
+           decimal_part = val - integer_part
+           # Return integer if decimal is negligible
+           if decimal_part < 0.0001: 
+               return str(integer_part)
+           # Limit denominator handles 0.3333 -> 1/3
+           frac = Fraction(decimal_part).limit_denominator(12) 
+
+           unicode_frac = fraction_lookup.get((frac.numerator, frac.denominator))
+           if unicode_frac:
+               if integer_part == 0:
+                   return unicode_frac
+               else:
+                   # Current logic: Space between Integer and Fraction
+                   return f"{integer_part} {unicode_frac}"
+
+           return full_str 
+       except ValueError:
+           return full_str
+   processed_text = re.sub(r'\b\d+\.\d+\b', replacer, text_to_process)
+   return processed_text
+Ouput
+[4] 
+2 ne2-pi2-szu 15 ma-na.TA u2 isz-ti2-in ne2-pi2-szu-um 10 ma-na ni-is-ha-su2 DIRI sza-du-a-su2 sza-bu-u2 SZU.NÍGIN 42.33333 ma-na KÙ.BABBAR s,a-ru-pa2-am ku-nu-ki-a a-na a-lu-wa u3 e-ni-sza-ri-im a2p-qi2-id-ma a-na a-lim{ki} a ma-la2 ti2-ir-ti2-szu a-s,e2-er sza-lim-a-szu3r u2-sze2-bi-il5-szu-nu a-ha-ma 13.33333 ma-na URUDU SIG5 a-na ga-am-ri-szu-nu u3 5 GÍN KÙ.BABBAR a-na u2-ku-ul-ti2-szu-nu a-di2-in IGI ili5-ba-ni DUMU ba-szi2-lam IGI a-hu-qar DUMU zu-ur-zu-ur IGI tu3-ra-am-i3-li2 DUMU e-di2-na-a-szu3r a-ha-ma 10.33333 ma-na 3.5 GÍN KÙ.BABBAR s,a-ru-pa2-am <gap> tum ni <gap> 0.5 GÍN s,i2-ba-tim sza i-na s,e2-ri-a il5-qe2-u2-ni a-na hu-bu-li-szu a-na ka3-ri-im wa-ah-szu-sza-na a2sz-qu2l s,i2-ba-at KÙ.GI sza szi2-ip-ka3-at a-szur-be2-el-a-wa-tim i-szi2-tu3
+Translation : 2 packages of 15 minas each plus a single package of 10 minas, its import duty added, its transport tariff paid - in all 42 ⅓ minas of refined silver under my seal, I entrusted to Aluwa and Enišārum, and I sent them to the City to Šalim-Aššur in accordance with his orders. Furthermore, I paid 13 ⅓ minas of good copper for their expenses and 5 shekels of silver for their food. Witnessed by Ilī-bāni son of Baši-ilum, by Ahu-qar son of Zurzur, by Tūram-ilī son of Eddin-Aššur. Furthermore, 10 ⅓ minas 3 ½ shekels of refined silver   <big_gap> ,   <big_gap> ½, shekel interest that they took on my account, I paid for his debt to the Wahšušana colony. The interest on the gold that remained of Aššur-bēl-awātim's investment.
+Precdiction : 2 packages of 15 minas each and a single package of 10 minas - its import duty added, its transport tariff paid - in all 42 ⅓ minas of refined silver under my seal I entrusted to Aluwa and Enišārum, and I sent them to the City in accordance with his instructions to Šalim-Aššur. Further, I gave 13 ⅓ minas of good copper for their expenses and 5 shekels of silver for their food. Witnessed by Ilī-bāni son of Bašilum, by Ahu-waqar son of Zurzur, by Tūr.
+==============================
+[6] 
+1.25 GÍN KÙ.BABBAR i-na li-bi4 lu-lu
+Translation : 1 1 / 4 shekel of silver is owed by Lulu.
+Precdiction : 1 ¼ shekel of silver owed by Lulu.
+Queries
+Metric Sensitivity: Is the evaluation metric sensitive enough that correcting 0.33 (4 chars) to ⅓ (1 char) results in a score change too small to see on the public LB?
+Formatting: Does the ground truth use a space between the integer and the fraction (e.g., 2 ½) or are they concatenated (2½)?
+Normalization: Is there a hidden normalization step in the metric that might be converting ½ back to numbers or ignoring these differences?
+
+React
+8 Comments
+Hotness
+ 
+Comment here. Be patient, be friendly, and focus on ideas. We're all here to learn and improve!
+This comment will be made public once posted.
+
+
+Post Comment
+MPWARE
+Posted 2 months ago
+
+· 46th in this Competition
+
+It's similar for me the LB remains the same with or without floats to fractions conversion. However, if I sort public LB by score then I can see it's a bit better for the submission with fractions conversion. @hrithik22122 Is it the same for you? If 2 submissions are strictly equal then the first one (oldest) should be the first. Otherwise it's sorted by best score (even if it displays only a single digit as far as I know)
+
+Second, impact for floats to fractions conversion on geometric_mean is quite low on a single fold OOF for me:
+
+Floats + limited fractions in ground truth: 45.53 (we've some fractions already in ground truth)
+Fractions only in ground truth: 44.22
+Let's wait for the official voice of organizer. There are for sure other reasons for such a big gap between CV / LB we need to discover.
+
+
+Reply
+
+React
+耶✌
+Posted 2 months ago
+
+· 28th in this Competition
+
+lol,yes, decimal places aren’t shown, but the submission clearly reflects the actual values of the three same scores.
+
+
+Reply
+
+React
+Hrithik Reddy
+Topic Author
+Posted 2 months ago
+
+· 4th in this Competition
+
+Nah , when I sort it , my first submission(one without fraction post processing) comes up first
+
+I was expecting an LB increase of around 0.2–0.6 because the penalty for raw decimals should be massive:
+
+BLEU: A mismatch like 13.3333 vs 13 ⅓ means zero overlap for that token. By fixing it, we should recover the unigram match, plus the associated bi-grams and tri-grams ("paid 13.333 silver" vs "paid 13 ⅓ silver").
+
+chRF++: The character edit distance between 13.3333 (7 chars) and 13 ⅓ (3-4 chars) is very large. Normalizing this should have significantly reduced the edit distance penalty.
+
+
+Reply
+
+React
+Adam Anderson
+Competition Host
+Posted 2 months ago
+
+The ground truth uses a space between the integer and the fraction (e.g., 2 ½). Let me put it this way, there are no instances of '/' in either the translation or transliteration, this goes for both the public and private evaluation data.
+
+
+Reply
+
+1
+耶✌
+Posted 2 months ago
+
+· 28th in this Competition
+
+Oh, this is really a highly potential point, I can try it again tomorrow.Thanks
+
+
+Reply
+
+React
+Hrithik Reddy
+Topic Author
+Posted 2 months ago
+
+· 4th in this Competition
+
+Thanks , this is Huge
+
+
+Reply
+
+React
+Hrithik Reddy
+Topic Author
+Posted 2 months ago
+
+· 4th in this Competition
+
+With and without space has the same LB
+
+
+Reply
+
+React
+Angantyr
+Posted 2 months ago
+
+If the test set is similar to the train.csv set, then it will matter for ca. 38% of the transliterations / ca. 33% of translations: 
+
+For those that it will, it won't give a large impact, since in most cases fractions account for less than 5% of words: 
+
+The code for the above fractions:
+
+number_of_fractions = train.loc[:,'transliteration'].apply(lambda row: len(re.findall(r'\b([0-9]+\.33[3]*|[0-9]+\.5|\.25|[0-9]+\.75)\b', row)))
+number_of_words = train.loc[:,'transliteration'].apply(lambda row: len(re.findall(r'\b([\w\-\.]+)\b', row)))
+fraction_to_words_ratio = number_of_fractions/number_of_words
+
+number_of_fractions_t = train.loc[:,'translation'].apply(lambda row: len(re.findall(r'\b([0-9]+\.33[3]*|[0-9]+\.5|\.25|[0-9]+\.75)\b', row)))
+number_of_words_t = train.loc[:,'translation'].apply(lambda row: len(re.findall(r'\b([\w\-\.]+)\b', row)))
+fraction_to_words_ratio_t = number_of_fractions_t/number_of_words_t
+I haven't consulted the metrics so I can't give the estimates of how they would change but this would be my guess as to why the observed changes are not very impactful.
+
+
+Reply
+
+2

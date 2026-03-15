@@ -1,0 +1,163 @@
+Skip to
+content
+Kaggle
+
+Create
+Home
+
+Competitions
+
+Datasets
+
+Models
+
+Benchmarks
+
+Game Arena
+
+Code
+
+Discussions
+
+Learn
+
+More
+
+Your Work
+
+
+Viewed
+
+Deep Past Challenge - Translate Akkadian to English
+
+
+AI Mathematical Olympiad - Progress Prize 3
+
+
+[44/50] AIMO3: Skills optional, Luck required
+
+
+Vesuvius Challenge - Surface Detection
+
+
+Fork of [44/50] AIMO3: Skills optional, Luck requi
+
+
+Edited
+
+[44/50] AIMO3: Skills optional, Luck required
+
+
+Fork of [44/50] AIMO3: Skills optional, Luck requi
+
+
+Home Credit Risk (0417LGBM)＿RFE_STUDYlASSO
+
+
+th0.15ASCADE1500Surface📜: EP300
+
+
+killerantcrops200＿1500Surface📜: nnUNet train
+
+
+Bookmarks
+
+metric
+
+
+results_LAG1_251
+
+
+drop1150dataset
+
+
+drop1600dataset
+
+
+Jane Street Real-Time Market Data Forecasting
+
+
+View Active Events
+
+Search
+
+Deep Past Initiative · Featured Code Competition · 18 days to go
+
+Submit Prediction
+Deep Past Challenge - Translate Akkadian to English
+Bringing Bronze Age Voices Back to Life – Machine Translation of Old Assyrian Cuneiform
+
+
+Takamichi Toda · 645th in this Competition · Posted 2 months ago
+Post-processing by LLM
+I noticed that the English text after translation sometimes sounded unnatural or awkward. To address this issue, I have shared code that applies LLM-based post-processing to improve the quality of the translated text.
+
+The current implementation is based on the publicly available Best Score code, with additional post-processing using Gemma-3.
+
+https://www.kaggle.com/code/takamichitoda/dpc-infer-with-llm-pp
+
+Although the LLM post-processing improved readability, it did not improve the leaderboard score and often made it worse.
+
+For example, the LLM tends to “correct” formulaic expressions:
+
+“… he will add interest at the rate 1.5 shekel per mina per month.”
+→ “… he will add interest at a rate of 1.5 shekels per mina per month.”
+
+While linguistically more natural, such changes reduce surface-form overlap with the reference translation. Similar issues occur with numbers, units, and proper names with diacritics (š, ṣ, ī), where even minor normalization or pluralization can hurt the score.
+
+Since the evaluation metric appears to rely heavily on surface-level matching, even small paraphrasing introduced by LLM post-processing can be detrimental.
+
+In this competition, preserving literal phrasing and consistency seems more important than improving fluency via LLM-based rewriting.
+
+
+React
+4 Comments
+1 appreciation comment
+Hotness
+ 
+Comment here. Be patient, be friendly, and focus on ideas. We're all here to learn and improve!
+This comment will be made public once posted.
+
+
+Post Comment
+Adam Anderson
+Competition Host
+Posted 2 months ago
+
+Yes, that's a good observation. Most specialists prefer a more literal translation, since there is no such thing as fluency for these ancient languages. The translations we gathered were from the specialists in formal publication, rather than translations made for the general public.
+
+
+Reply
+
+2
+Shreshth Sharma
+Posted 2 months ago
+
+· 1522nd in this Competition
+
+I feel a better way for using the LLMs is for sentence alignment since heuristic based alignments aren't changing the input structure or clean the input transliterations. Any post-processing on this task will make the overall scores more prone to a shakeup during the complete evaluation of the test dataset due to the nature of the evaluation metrics.
+
+
+Reply
+
+React
+heng
+Posted 2 months ago
+
+· 11th in this Competition
+
+I thought your intentions were good, but sometimes repeating some words can improve the BLEU score.
+
+
+Reply
+
+React
+
+Appreciation (1)
+Navneet
+Posted 2 months ago
+
+Thank you, much needed @takamichitoda
+
+Rules accepted. Good luck!
+https://storage.googleapis.com/kaggle-organizations/5166/thumbnail.jpg?t=2025-07-01-14-40-22

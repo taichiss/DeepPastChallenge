@@ -1,0 +1,610 @@
+Skip to
+content
+Kaggle
+
+Create
+Home
+
+Competitions
+
+Datasets
+
+Models
+
+Benchmarks
+
+Game Arena
+
+Code
+
+Discussions
+
+Learn
+
+More
+
+Your Work
+
+
+Viewed
+
+Deep Past Challenge - Translate Akkadian to English
+
+
+AI Mathematical Olympiad - Progress Prize 3
+
+
+[44/50] AIMO3: Skills optional, Luck required
+
+
+Vesuvius Challenge - Surface Detection
+
+
+Fork of [44/50] AIMO3: Skills optional, Luck requi
+
+
+Edited
+
+[44/50] AIMO3: Skills optional, Luck required
+
+
+Fork of [44/50] AIMO3: Skills optional, Luck requi
+
+
+Home Credit Risk (0417LGBM)＿RFE_STUDYlASSO
+
+
+th0.15ASCADE1500Surface📜: EP300
+
+
+killerantcrops200＿1500Surface📜: nnUNet train
+
+
+Bookmarks
+
+metric
+
+
+results_LAG1_251
+
+
+drop1150dataset
+
+
+drop1600dataset
+
+
+Jane Street Real-Time Market Data Forecasting
+
+
+View Active Events
+
+Search
+
+Deep Past Initiative · Featured Code Competition · 18 days to go
+
+Submit Prediction
+Deep Past Challenge - Translate Akkadian to English
+Bringing Bronze Age Voices Back to Life – Machine Translation of Old Assyrian Cuneiform
+
+
+Adam Anderson · Posted 2 months ago
+·
+Competition Host
+Two practical stumbling blocks in Akkadian → English MT (and how to address them)
+Based on recent experiments and discussions with several participants, I want to share a set of observations about what appear to be the primary bottlenecks in this competition. These are not model-architecture issues per se, but data- and representation-level issues that strongly affect downstream training, evaluation, and reinforcement learning.
+
+After multiple iterations, debugging sessions, and failed-but-informative experiments, two main stumbling blocks consistently emerge:
+
+(1) Named entities (personal names, place names, divine names) (2) Inconsistent ASCII / transliteration formats across Akkadian datasets
+
+Both issues disproportionately affect tokenization, alignment, and reward stability, and in practice they limit performance more than model size or optimizer choice.
+
+1. Named entities are a dominant source of error
+Personal names, geographic names, and divine names behave very differently from ordinary lexical items:
+
+They are often transliterated inconsistently across editions.
+They frequently preserve older orthographic conventions.
+They are semantically opaque to the model unless explicitly supported.
+In experiments, many otherwise reasonable translations fail almost entirely because a name is mangled, dropped, or hallucinated. This affects not only final accuracy but also reward-based methods, where small orthographic deviations can collapse a sentence-level score.
+
+To address this, I have prepared an onomasticon (a curated list of names and attested spellings), which I will share as supplemental data. Participants may find it useful to:
+
+add it as a lookup or constraint layer,
+bias decoding for known names,
+or use it for post-generation repair.
+Even partial normalization of named entities tends to improve both perceived translation quality and metric stability.
+
+2. Transliteration format normalization is not optional
+A second, and often underestimated, issue is ASCII-format variation in Akkadian transliteration. Different corpora encode the same underlying text using different conventions, many of which are not interchangeable without loss.
+
+A concrete example that came up in a private discussion illustrates the problem. One approach converted diacritics into ASCII sequences (e.g., š → sz, ú → u2, etc.) before training. This is a reasonable instinct, but in this case it was done in the wrong direction: the evaluation data already contains diacritics, and reducing the alphabet removed distinctions that are semantically meaningful in Akkadian.
+
+For example, the evaluation data expects forms like:
+
+i-ṣí-ba-at rather than i-Si₂-ba-at
+KÙ-pì-a rather than KU₃-pi₃-a
+KIŠIB rather than KISZIB
+The key takeaway is that the competition data uses an extended alphabet by design, and collapsing it into ASCII can degrade both meaning and alignment. While this increases tokenization difficulty, preserving distinctions such as s / ṣ / š and t / ṭ is preferable to losing them.
+
+The recommended strategy is therefore:
+
+keep diacritics,
+convert ASCII substitutes (e.g., sz) into diacritics,
+and normalize everything toward the format used in the training and evaluation sets.
+Gaps, damage markers, and parallel alignment [update: 2/18/26]
+Another recurring source of confusion concerns damaged text and gap markers in the data:
+
+x represents a single broken sign,
+sequences like x x x x or ... represent a larger lacuna.
+For modeling purposes we reduced all breaks to a single marker: <gap>
+
+we removed the tag for <big_gap> from the train and test (and other transliterations). We also deduplicated instances multiple sequential gaps (e.g. <gap> <gap, <gap>-<gap>, <gap> <gap>, <gap>. <gap>, etc.
+Ideally, these gap markers would be parallelized between transliteration and translation whenever possible. However, this was not completely accomplished, as the translation we had access to did not pay strict attention to the gaps. This will be an aspect of the challenge in which a significant advantage will remain for those who have controlled for this data. If a large gap appears in one side but not the other, the model is forced to learn misalignment rather than translation.
+
+This also applies to edge cases such as <gap> attached to a word (e.g., <gap>-A-šùr), which should be preserved rather than blindly removed.
+
+Why this matters for training and RL-based methods
+Many participants have observed that standard supervised fine-tuning produces reasonable loss curves, while reinforcement or preference-based methods fail to improve or show no reward signal. In nearly all cases examined so far, this traces back to output non-conformance caused by the issues above.
+
+If the model is penalized for:
+
+orthographic mismatches,
+bracket artifacts,
+inconsistent gap handling,
+or malformed named entities,
+then reward functions cannot reliably distinguish “closer” from “farther” outputs. Addressing normalization and alignment first makes rewards smoother and learning signals usable.
+
+Closing note
+None of this is meant as criticism of existing approaches; these are difficult problems, and much of the complexity comes from the philological nature of the data itself. The hope in sharing this publicly is to reduce duplicated effort and make preprocessing choices more transparent across submissions.
+
+I will continue to share supplemental resources (including the onomasticon) as they are finalized, and I’m happy to discuss normalization or alignment strategies further if helpful to others.
+
+
+34
+
+1
+15 Comments
+Hotness
+ 
+Comment here. Be patient, be friendly, and focus on ideas. We're all here to learn and improve!
+This comment will be made public once posted.
+
+
+Post Comment
+Souhardya
+Posted a day ago
+
+· 45th in this Competition
+
+@deeppast , while going through your onomasticon and the train labels, i noticed that there are some differences in the naming convention.
+
+Example 1 — Different name entirely:
+
+Akkadian token: šu-{d}EN.LÍL , Onomasticon canonical form: Šu-Enlil , Actual training label: Šu-Illil
+
+Example 2 — Geminate consonant:
+
+Akkadian token: šu-ku-tum , Onomasticon canonical form: Šukatum , Actual training label: Šukkutum
+
+(The onomasticon drops the geminate kk that the training labels preserve.)
+
+Example 3 — Long vowel:
+
+Akkadian token: ṣí-lu-lu , Onomasticon canonical form: Ṣilulu , Actual training label: Ṣilūlu
+
+(The onomasticon omits the macron on the ū that the training labels include.)
+
+these are some examples pointed out by claude. which convention do the test labels follow — the onomasticon's or the training data's?
+
+
+Reply
+
+React
+Bilzard
+Posted a month ago
+
+@deeppast Regarding normalization, could you clarify which of the following is true for the test set?
+
+Both transliterations and translations are already normalized (i.e., tokens like and are already present in both columns).
+Only the translations are normalized. Participants must implement their own logic to convert x or ... into <gap> or <big_gap> for the test transliterations.
+If Case 2 is true, the final scores will be highly sensitive to specific preprocessing choices. This could turn the competition into a "preprocessing lottery" and encourage over-fitting to the Public LB rather than improving the actual MT model.
+
+
+Reply
+
+React
+Anil Ozturk
+Posted 2 months ago
+
+· 206th in this Competition
+
+I want to be sure on these cases:
+
+<big_gap> <gap> → <big_gap>
+<gap> <big_gap> <gap> → <big_gap>
+<big_gap> <big_gap> → <big_gap>
+<gap> <gap> → <big_gap>
+someword-<gap> <gap>-someword → someword-<gap> <gap>-someword OR someword-<big_gap>-someword ?
+<big_gap> <gap>-A-šùr → <big_gap> <gap>-A-šùr
+xxxx-kam (train.csv line 43) → <big_gap>-kam OR <big_gap> <gap>-kam ?
+It would be good to take feedback on these from you.
+
+I think that having to figure out the normalization logic you are using prevents us from focusing on the actual goal of the competition. There is some processing happening in the background that also affects the original “ground truth” translations you have, so instead of focusing on the machine learning part we end up spending our effort on reverse-engineering your normalization logic. Can't you share the transliteration-translation preprocessors you're using?
+
+
+Reply
+
+2
+MPWARE
+Posted 2 months ago
+
+· 46th in this Competition
+
+I'm wondering how to interpret this section that is unclear to me about "?", "!", and ":" for translations :
+
+https://www.kaggle.com/competitions/deep-past-initiative-machine-translation/overview/dataset-instructions
+
+Formatting Suggestions for Transliterations and Translations:
+
+Remove (modern scribal notations):
+
+! (certain reading)
+? (questionable reading)
+/ (line divider) - Now we now there is none of these according to @deeppast
+: OR . (word divider)
+We've a lot of ?!: in training set translations. But do we have the same in test set?
+
+Should we apply the suggestion above => Remove all !?: from translations in training set. Or only if they are enclosed with parenthesis.
+
+Some make sense to me with ":" usage for a rate and "?" for a question in translation. It does not look questionable reading for the question marks below.
+
+ff9442fd-9e7d-449c-a2d6-0cc35921cd65: Šalim-Aššur answered: "And what if I have tin and from my goods remaining in his possession? Will he pay me at the rate 6:1 for my tin and 15 shekels per in silver?"
+
+Here the ":" make sense too. If I remove ":" then I should remove ";" too here.
+
+00f0d841-eb7a-46f8-86fc-bf9fd7d52cbf: From Šu-Tammuzī, Elaya, Ennam-Aššur and Lamassī to Ennam-Aššur and Ali-ahum: In accordance with your missive we have hired a attorney for you; Abiya son of Bebe is our attorney.
+
+I would just remove things like: "(?)", "(!)", "(fem. plur.)", "(fem.)", "(plur.)", "(pl.)", "(sing.)", "(plural)"
+
+Can't you share the transliteration and translation list of characters you're using / allowing?
+
+
+Reply
+
+React
+Adam Anderson
+Competition Host
+Posted 2 months ago
+
+Good questions, here's the character list for transliterations:
+
+Transliterations Characters
+
+-
+a
+A
+i
+I
+u
+U
+m
+M
+š
+Š
+n
+N
+b
+B
+r
+R
+t
+T
+l
+L
+k
+K
+G
+g
+í
+Í
+D
+d
+Ù
+ù
+á
+Á
+.
+ú
+Ú
+p
+P
+e
+E
+h
+H
+q
+Q
+1
+ṣ
+Ṣ
+é
+É
+<
+>
+à
+À
+4
+z
+Z
+s
+S
+ì
+Ì
+5
+_
+2
+0
+½
+w
+W
+3
+{
+}
+ṭ
+Ṭ
+6
+⅓
+8
+⅔
+7
+è
+È
+⅚
+9
+¼
+!
++
+⅙
+ı
+…
+ş
+İ
+:
+Translations Characters
+
+'
+?
+e
+E
+a
+A
+i
+I
+t
+T
+n
+N
+s
+S
+o
+O
+r
+R
+l
+L
+h
+H
+u
+U
+m
+M
+d
+D
+F
+f
+š
+Š
+-
+p
+P
+w
+W
+b
+B
+g
+G
+y
+Y
+.
+K
+k
+,
+C
+c
+v
+ā
+1
+)
+(
+<
+>
+z
+Z
+_
+Q
+q
+2
+ī
+ṭ
+Ṭ
+0
+:
+3
+½
+5
+;
+x
+ē
+4
+ū
+6
+ṣ
+Ṣ
+⅓
+8
+’
+!
+7
+j
+J
+⅔
+“
+”
+9
+–
+⅚
+¼
+⅙
+"
+‘
+ı
+—
+[
+]
+ğ
+â
++
+à
+ş
+
+Reply
+
+React
+
+13 more replies
+Profile picture for steubk
+Profile picture for Angantyr
+Profile picture for 耶✌
+Profile picture for MPWARE
++5
+
+3 more replies
+Profile picture for 耶✌
+Profile picture for Adam Anderson
+Profile picture for MPWARE
+Lee Drake
+Posted 2 months ago
+
+· 1483rd in this Competition
+
+This is my main worry about participating in this contest. I've been working on cuneiform LLMS for the past two years, and a good text pipeline has to standardize the presentation from multiple script types (on my end I'm also working with Elamite, Sumerian, and Hittite). Getting it to align with ASCII helps learnability tremendously if one wants to leverage pre-trained models like T5 or NLLB. But I don't know how we prepare the unknown text - can we write an input pipeline (and prompt structure) to take in the unknown data with a submission?
+
+
+Reply
+
+3
+Yicong XIAO
+Posted 2 months ago
+
+For the subscripts used in the determinatives, do they also need to be transformed to either diacritics or plain numbers?
+
+e.g. should it be {tug₂} or {tug2} ?
+
+
+Reply
+
+React
+Yicong XIAO
+Posted 2 months ago
+
+On second thought, since the determinatives appear only in the transliteration text, I can pick either scheme. Then, during inference, I can detect the determinatives in the test set input (should be fairly easy) and transform them according to the scheme I pick.
+
+
+Reply
+
+React
+Adam Anderson
+Competition Host
+Posted 2 months ago
+
+The expected format for {tug₂} or {tug2} is actually {túg}
+
+For background, in ASCII ATF (CDLI) they don't use diacritics for ú = u2, and ù = u3, and so on. Further, in Oracc these numbers become subscripts: ú = u₂, etc. That second comment was intended to indicate that for the readings with 2 or 3 this dataset used diacritics instead of numbers or subscripted numbers (i.e. á à é è í ì ú ù; NOT a2, a3, etc.; NOT a₂, etc.). However, sign values with 4, 5, 6, …, 10, 12, 13, etc. are found in the dataset (e.g., DU10). So aside from sign values with these readings á à é è í ì ú ù, this dataset uses integer numbers, not subscripted numbers.
+
+
+Reply
+
+3
+Anil Ozturk
+Posted 2 months ago
+
+· 206th in this Competition
+
+{túg} or {TÚG}? there is no lowercased {túg} in any guide you've shared. Please just give a reproducible normalization script or a very clear and strict conversion table. Most of your statements contradict each other.
+
+
+Reply
+
+2
+
+5 more replies
+Profile picture for Jack
+Profile picture for Adam Anderson
+Profile picture for Anil Ozturk
+Khushi Yadav
+Posted 2 months ago
+
+Deep Past Challenge - Translate Akkadian to English
+
+
+Reply
+
+React
+Oscar Guarnizo
+Posted 12 days ago
+
+· 1028th in this Competition
+
+@deeppast Hi, I was wondering where I can get the onomasticon (a curated list of names and attested spellings). Could you help me with that please?
+
+
+Reply
+
+React
+ulasdesouza
+Posted 2 months ago
+
+· 900th in this Competition
+
+do not convert diacritics to ASCII (information loss!) do not remove subscripts (semantic meaning!) Evaluation data contains diacritics - be compatible with this
+
+am i right?
+
+
+Reply
+
+React
+Adam Anderson
+Competition Host
+Posted 2 months ago
+
+Close, but let me be clear:
+
+(1) with the exception of ḫ, the test data has diacritics (š ṣ ṭ ā á à ī í ì ū ú ù - and upper case versions). If you're obtaining data from CDLI or ORACC, you will need to convert their formatted transliterations to this diacritic style (conversions are listed in the overview) — note ā ī ū are in translations, not transliteration text.
+(2) there are no subscripted numbers in the test data, so expect A-šùr-DU10 for example.
+(3) keep diacritics for transliterations, but normalize them for translations of named entities, for example: A-šùr-DU10 (transliteration) --> Aššur-ṭāb (translation)
+
+Reply
+
+React
+This comment has been deleted.
+
+
+6 more replies
+Profile picture for QianYuu
+Profile picture for heng
+Profile picture for MPWARE
+Profile picture for Adam Anderson
+Rules accepted. Good luck!
+https://storage.googleapis.com/kaggle-organizations/5166/thumbnail.jpg?t=2025-07-01-14-40-22

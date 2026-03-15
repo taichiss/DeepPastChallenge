@@ -1,0 +1,39 @@
+## Python / Notebooks
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+## Virtualenv / Secrets
+.venv/
+.env
+*.env
+kaggle.json
+
+## Logs / Outputs
+nohup.out
+*.log
+
+## OS noise
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+## Models / Checkpoints / Artifacts
+results/
+**/*.safetensors
+**/*.pt
+**/*.pth
+**/*.bin
+**/*.ckpt
+**/*.onnx
+**/*.tflite
+
+## Large data (Kaggle downloads)
+data/publications.csv
+data/deep-past-initiative-machine-translation.zip
+
+## Generated classification outputs (rebuildable)
+data/train_add_cls.csv
+data/train_add_cls*.csv

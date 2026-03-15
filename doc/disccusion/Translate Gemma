@@ -1,0 +1,65 @@
+Deep Past Challenge - Translate Akkadian to English
+Bringing Bronze Age Voices Back to Life – Machine Translation of Old Assyrian Cuneiform
+
+
+Deep Past Challenge - Translate Akkadian to English
+
+Submit Prediction
+RB · 9th in this Competition · Posted 2 months ago
+Translate Gemma
+Translate Gemma model was released yesterday - https://huggingface.co/google/translategemma-4b-it
+
+Paper - https://arxiv.org/abs/2601.09012
+
+This uses BPE tokenizer like Gemma unlike character based tokenizer for ByT5.
+
+Wondering if this would be useful for fine tuning here, thoughts ?
+
+
+2
+3 Comments
+Hotness
+ 
+Comment here. Be patient, be friendly, and focus on ideas. We're all here to learn and improve!
+This comment will be made public once posted.
+
+
+Post Comment
+DanielPleus
+Posted a month ago
+
+· 1548th in this Competition
+
+I thought that as well, tried it, but it was painstakingly slow. Quantized it and trained a LoRa-Adapter, but could not make data parallel training on the T4s work. It was supposed to take around a full day and then I retreated.
+
+Previously trained such models on A100s, but I am still to cheap to buy more GPU power, and don’t know whether that would even be permitted for the competition.
+
+
+Reply
+
+React
+RB
+Topic Author
+Posted a month ago
+
+· 9th in this Competition
+
+Its certainly permitted for training - you can use whatever compute you want.
+
+That said, this training didn’t work well for me. Generation was quite slow when using 4 beams, and even then the results weren’t very good .. so far.
+
+
+Reply
+
+React
+Aaron Bornstein
+Posted 2 months ago
+
+· 28th in this Competition
+
+I saw this too it’s worth a try I think the two biggest risks are the model size which often means slower fine tuning and the tokenizer even though it’s bpe might apply noisy merges to the Akkadian transliterations since it wasn’t trained on the language I’m not sure if there are enough data examples to improve the tokenizer. If you do try it let us know how it goes.
+
+
+Reply
+
+React

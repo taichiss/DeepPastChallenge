@@ -1,0 +1,177 @@
+Skip to
+content
+Kaggle
+
+Create
+Home
+
+Competitions
+
+Datasets
+
+Models
+
+Benchmarks
+
+Game Arena
+
+Code
+
+Discussions
+
+Learn
+
+More
+
+Your Work
+
+
+Viewed
+
+Deep Past Challenge - Translate Akkadian to English
+
+
+How To Handle These Examples
+
+
+The translation column of the final test predictions into the corresponding <gap> and <big_gap> tags
+
+
+Compiled Discussions To Read (Avoid Bad Advice)
+
+
+New Official Kaggle Discord Server!
+
+
+Edited
+
+[44/50] AIMO3: Skills optional, Luck required
+
+
+Fork of [44/50] AIMO3: Skills optional, Luck requi
+
+
+Home Credit Risk (0417LGBM)＿RFE_STUDYlASSO
+
+
+th0.15ASCADE1500Surface📜: EP300
+
+
+killerantcrops200＿1500Surface📜: nnUNet train
+
+
+Bookmarks
+
+metric
+
+
+results_LAG1_251
+
+
+drop1150dataset
+
+
+drop1600dataset
+
+
+Jane Street Real-Time Market Data Forecasting
+
+
+View Active Events
+
+Search
+
+Deep Past Initiative · Featured Code Competition · 18 days to go
+
+Submit Prediction
+Deep Past Challenge - Translate Akkadian to English
+Bringing Bronze Age Voices Back to Life – Machine Translation of Old Assyrian Cuneiform
+
+
+manwithacat · 832nd in this Competition · Posted 3 months ago
+Other Public Data
+This might be useful:
+
+https://www.kaggle.com/datasets/manwithacat/oracc-akkadian-english-parallel-corpus
+
+I’m sharing ORACC Akkadian–English Parallel Corpus with the community as a clean, ready-to-use set of aligned Akkadian transliteration → English pairs extracted from ORACC. The material here is drawn from major ORACC projects focused on royal inscriptions and state/administrative archives (RIAo, RINAP, RIBo, SAAo), so it is not a purpose-built corpus of Old Assyrian / Old Akkadian merchant records. In other words: this dataset is best treated as a broad, high-quality Akkadian–English parallel resource—particularly relevant to Neo-Assyrian / Neo-Babylonian-style language and genres—useful for pretraining, baseline NMT, alignment experiments, and tooling, rather than a direct proxy for the Kaneš trade letters.
+
+ORACC Akkadian–English Parallel Corpus
+
+This dataset contains parallel pairs of Akkadian transliteration (source) and English translation (target), extracted and aligned from the Open Richly Annotated Cuneiform Corpus (ORACC).
+
+Source Projects
+
+RIAo (Royal Inscriptions of Assyria online): Assyrian royal inscriptions ~2500-609 BCE RINAP (Royal Inscriptions of the Neo-Assyrian Period): Neo-Assyrian royal texts 744-609 BCE RIBo (Royal Inscriptions of Babylonia online): Babylonian royal inscriptions ~2500-539 BCE SAAo (State Archives of Assyria online): Letters and administrative texts 911-612 BCE
+
+
+React
+4 Comments
+Hotness
+ 
+Comment here. Be patient, be friendly, and focus on ideas. We're all here to learn and improve!
+This comment will be made public once posted.
+
+
+Post Comment
+Adam Anderson
+Competition Host
+Posted 3 days ago
+
+I should mention, there is a very large corpus of Oracc texts which I provided in a zenodo repository here as well (https://zenodo.org/records/10794626). That said, the same warnings apply here. These include many different genres and languages, and almost none of them are Old Assyrian texts. Use at your own risk.
+
+
+Reply
+
+1
+Adam Anderson
+Competition Host
+Posted 3 days ago
+
+This website that is much more aligned in terms of time period (Old Babylonian): https://archibab.fr/textes?trloo=false&dmin=2020&dmax=0&o=ref,id&page=1&size=25&count=32625
+
+
+Reply
+
+1
+Adam Anderson
+Competition Host
+Posted 3 months ago
+
+How very resourceful you are. As a matter of fact, I am quite familiar with this dataset, and I would urge caution in using it, mainly because these texts from Oracc are very different from the Old Assyrian archives, in terms of time period and genre. First, there are no other Old Assyrian texts in the Oracc data, and only very few texts of a contemporary time period. The vast majority of these texts are from the first millennium, and therefore are about 1000 years later in time, which makes a huge impact on the use of the language. Second, we found in using this dataset that there were a large number of lexical lists, which were used in antiquity to record Akkadian to Sumerian equivalencies. Many of these lexical lists are also quite late (i.e. Late Babylonian), and therefore they will contain words which have no bearing on the Old Assyrian texts or the ways in which they wrote / spoke.
+
+I understand that it is desirable to find as much data as possible for this challenge, but consider this. If you were building a Machine Translation model for modern English, would you also include Middle English texts, or maybe Old English lexicons? Probably not, but that's just my point of view.
+
+
+Reply
+
+React
+manwithacat
+Topic Author
+Posted 3 months ago
+
+· 832nd in this Competition
+
+I felt it was the least worst option available to try and add something to my model that was vaguely Akkadian. I suppose using your analogy if I was trying to build a machine translation model for modern English and all I had was middle English then maybe I could at least extract some nouns or names or guess at some grammar rules from it.
+
+Sumer Is Icumen In…
+
+
+Reply
+
+React
+Adam Anderson
+Competition Host
+Posted 3 months ago
+
+I understand, in fact I tried this myself. I found that the genre is lost / muddled in translation by including all of this royal inscription text. Some words are generic enough that they are used in many different contexts, so when there's a bunch of examples from the first millennium of words with contexts like kings, conquests, priests, sacrifices, and the like, it creates a very different vector for words which in Old Assyrian are used with economic contexts (almost exclusively). To put it in another way, the sentence in Old Assyrian: "he should send the money to me, and I will pay the tax", under the influence of Neo-Assyrian or Neo-Babylonian royal inscriptions might come out as "he shall send me the tithes, and I will make an offering". This is a made up example, but it is very apparent in the AICC translations from 2023 of the CDLI (https://aicuneiform.com/).
+
+
+Reply
+
+4
+
+4 more replies
+Profile picture for manwithacat
+Profile picture for Adam Anderson
+Profile picture for jofatmofn

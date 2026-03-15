@@ -1,0 +1,29 @@
+[project]
+name = "deep-past-challenge"
+version = "0.1.0"
+description = "Deep Past Challenge: Akkadian to English Machine Translation"
+requires-python = ">=3.10"
+
+dependencies = [
+    "torch==2.10.0+cu129",
+    "transformers>=4.40.0",
+    "datasets>=2.18.0",
+    "evaluate>=0.4.0",
+    "accelerate>=0.28.0",
+    "sacrebleu>=2.4.0",
+    "sentencepiece>=0.2.0",
+    "optimum>=1.19.0",
+    "pandas>=2.0.0",
+    "numpy>=1.26.0",
+    "scikit-learn>=1.4.0",
+    "tqdm>=4.66.0",
+    "optuna>=3.6.0",
+    "peft>=0.10.0",
+    "bitsandbytes>=0.43.0",
+    "sentence-transformers>=3.0.0",
+]
+
+[tool.uv]
+# PyTorch CUDA 12.9 wheels
+index-url = "https://download.pytorch.org/whl/cu129"
+extra-index-url = ["https://pypi.org/simple"]

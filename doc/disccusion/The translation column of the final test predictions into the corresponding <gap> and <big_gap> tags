@@ -1,0 +1,559 @@
+Skip to
+content
+Kaggle
+
+Create
+Home
+
+Competitions
+
+Datasets
+
+Models
+
+Benchmarks
+
+Game Arena
+
+Code
+
+Discussions
+
+Learn
+
+More
+
+Your Work
+
+
+Viewed
+
+Deep Past Challenge - Translate Akkadian to English
+
+
+Compiled Discussions To Read (Avoid Bad Advice)
+
+
+New Official Kaggle Discord Server!
+
+
+How to get started + Competition's Official Discord
+
+
+Data Update
+
+
+Edited
+
+[44/50] AIMO3: Skills optional, Luck required
+
+
+Fork of [44/50] AIMO3: Skills optional, Luck requi
+
+
+Home Credit Risk (0417LGBM)＿RFE_STUDYlASSO
+
+
+th0.15ASCADE1500Surface📜: EP300
+
+
+killerantcrops200＿1500Surface📜: nnUNet train
+
+
+Bookmarks
+
+metric
+
+
+results_LAG1_251
+
+
+drop1150dataset
+
+
+drop1600dataset
+
+
+Jane Street Real-Time Market Data Forecasting
+
+
+View Active Events
+
+Search
+
+Deep Past Initiative · Featured Code Competition · 18 days to go
+
+Submit Prediction
+Deep Past Challenge - Translate Akkadian to English
+Bringing Bronze Age Voices Back to Life – Machine Translation of Old Assyrian Cuneiform
+
+
+耶✌ · 28th in this Competition · Posted 2 months ago
+The translation column of the final test predictions into the corresponding <gap> and <big_gap> tags
+Note: The dataset has been updated. The <big_gap> tag and certain symbols are no longer included. For details, please refer to the official update announcement and the latest dataset released by the organizers.
+
+2025.12.29: I trained the model by replacing all instances of … [x], x, etc. in the transliteration column of train.csv with <gap> and <big_gap>, then made predictions on test.csv. Meanwhile, I replaced all … in the prediction results with <big_gap>and all x with <gap>.
+
+My LB score reached 30.3, and I have released the training code, the converted datasets as well as the submission code. :)
+
+I’ll share my scoring progress and implementation details here in the next steps, and hope this helps you all.
+
+LB	size	submit time	epoch	Training Loss	Validation Loss	Chrf	progress
+31.3	725B	-	10	0.290900	0.418788	5.175934	revised the <gap> <big_gap>
+31.0	569B	19min	10	0.304600	0.421686	5.082081	revised the <gap> <big_gap>, determinatives, fraction such as ¼, curly braces {} and delete parentheses ().
+31.5	762B	21min	10	0.282200	0.389588	5.320788	Shortened and aligned the 14 sentences with length exceeding 512, resulting in a total of 1595 pieces of data; meanwhile, revised the <gap> <big_gap>, determinatives, fraction such as ¼, curly braces {} ,and delete slash /, parentheses ().
+31.8	749B	-	10	0.297200	0.400207	5.364566	Shortened and aligned the 14 sentences with length exceeding 512, resulting in a total of 1595 pieces of data; meanwhile, revised the <gap> <big_gap>
+32.3	695B	19min	10	0.296600	0.385465	5.364575	Shortened and aligned the 16 sentences with length exceeding 512, resulting in a total of 1604 pieces of data; meanwhile, revised the <gap> <big_gap>,determinatives, fraction such as ¼, curly braces {} ,keep ! ? (),and delete slash / ,fem. plur. sing. pl.
+The Second Stage
+
+I'm back—but actually, I never left. 32.8 This result is definitely not up to my expectations, lol, but the task isn’t finished yet, so there should still be room for improvement.
+
+LB	size	submit time	epoch	Training Loss	Validation Loss	Chrf	progress
+32.8	797B	17min	10	0.277100	0.370077	6.596245	MAX_LENGTH=385,revised the <gap> <big_gap>,Ensure that the <gap> on both sides exist simultaneously or are absent simultaneously, All subscript numbers uppercase, keep determinatives(Ḫ,ḫ), delete ! ? () " ; — - – < > ⌈ [ ] + ʾ / ,fem. plur. sing. pl. , total of 1703 pieces of data
+33.0	699B	17min	10	0.276200	0.353537	5.957525	MAX_LENGTH=475,revised the <gap> <big_gap>,Ensure that the <gap> on both sides exist simultaneously or are absent simultaneously, All subscript numbers uppercase, keep determinatives(Ḫ,ḫ), delete ! ? () " ; — - – < > ⌈ [ ] + ʾ / ,fem. plur. sing. pl. , total of 1703 pieces of data
+33.3	820B	18min	10	0.284400	0.351412	5.638265	MAX_LENGTH=512,revised the <gap> <big_gap>,Ensure that the <gap> on both sides exist simultaneously or are absent simultaneously, All subscript numbers uppercase, keep determinatives(Ḫ,ḫ), delete ! ? () " ; — - – < > ⌈ [ ] + ʾ / ,fem. plur. sing. pl. , total of 1703 pieces of data
+At present, I have basically aligned the 94 filtered documents with lengths exceeding 512 characters, and revised nearly 100 documents with abnormal length ratios. As for why MAX_LENGTH is set to 385, the reason is CUDA out of memory.
+
+Note:After the new update, <big_gap> has been permanently removed.
+
+Denoising
+Exploratory Data Analysis
+Optimization
+
+19
+21 Comments
+Hotness
+ 
+Comment here. Be patient, be friendly, and focus on ideas. We're all here to learn and improve!
+This comment will be made public once posted.
+
+
+Post Comment
+Gaurav Rawat
+Posted 18 days ago
+
+· 269th in this Competition
+
+I dunno got me batch size has been funny in lower recording better cv than big .. trying to figure out the reason why :( and smaller models working better so far
+
+
+Reply
+
+1
+耶✌
+Topic Author
+Posted 18 days ago
+
+· 28th in this Competition
+
+It actually doesn’t have much to do with the batch size. The main issue is that the data has a lot of truncation and inconsistency, which leads to large score fluctuations. So standardizing the data well is the key to this competition.good luck.
+
+
+Reply
+
+React
+Gaurav Rawat
+Posted 18 days ago
+
+· 269th in this Competition
+
+Thanks ya but run same seed diff batch size also seeing this but ya think you are right .. larger models also on same pipes give different results was stranger
+
+
+Reply
+
+React
+SHUN_04
+Posted 18 days ago
+
+· 1426th in this Competition
+
+Thank you for sharing. This discussion is very helpful for me. I'm a beginner, so please excuse my question, but why does your training strategy table only show chrF? In my own training, the BLEU score is extremely low, like 0.00… Since the final evaluation metric is the geometric mean of BLEU and chrF, is this really okay?
+
+
+Reply
+
+1
+耶✌
+Topic Author
+Posted 18 days ago
+
+· 28th in this Competition
+
+It doesn’t really matter much. Although this can’t directly reflect the leaderboard score, it still gives us a general idea of how the model is performing, and I think that’s sufficient for now.
+
+
+Reply
+
+1
+SHUN_04
+Posted 18 days ago
+
+· 1426th in this Competition
+
+Thank you for your response. I have another question. Looking at public inference notebooks, I noticed that many people are using almost the same training models. Why is this the case? Also, is it considered a best practice to take these publicly available models and fine-tune them as a starting point (pre-trained model) on a new dataset that has been pre-processed with tags like ?
+
+
+Reply
+
+React
+cswwp
+Posted 2 months ago
+
+· 869th in this Competition
+
+想问下，连词符号应该去掉吗？例如A-mur-{d}UTU 转换成Amur D UTU 或 Amur DUTU ？ 看到你之前清洗后的数据还是包含连词符的，官方给的描述还是比较含糊的😅
+
+
+Reply
+
+React
+耶✌
+Topic Author
+Posted 2 months ago
+
+· 28th in this Competition
+
+不能去掉，完全不可以，需要处理的主要是转换为gap和big_gap,以及浮点数字从0.3333到⅓这样，没有任何/,然后是罗马数字变为阿拉伯数值 X->10,还有就是限定词，transliteration列的()转为{},其他的标点符号就看你自己个人了，目前没有统一的方法，你可以融合几个不同训练数据的模型，来弥补这些差异，至少现在公开的code，就是这样，竟然达到了34.2。所以保留你的A-mur-{d}UTU，现在就是最完美的样子了
+
+
+Reply
+
+React
+Preechanon Chatthai
+Posted 2 months ago
+
+· 1262nd in this Competition
+
+i can ask u? what u use method for solve problems hallucination and repetition word???
+
+
+Reply
+
+React
+耶✌
+Topic Author
+Posted 2 months ago
+
+· 28th in this Competition
+
+I haven't reached the stage of solving this problem yet. The maximum token capacity of my current code model is 512, and hallucinations tend to come with repeated words when the text length increases. I think this issue can be addressed through the following two approaches:
+
+Increase the token capacity, which however requires greater computing power.
+Truncate long sentences into smaller ones by semantic meaning for training, but it will take some time to do.
+good luck
+
+
+Reply
+
+React
+Jack
+Posted 2 months ago
+
+· 13th in this Competition
+
+How the heck are you aligning sentences to actually improve your score? I’ve spent hours going through the sentence alignment file to create sentences and manually verified everything and all it did was lower my score.
+
+
+Reply
+
+React
+
+10 more replies
+Profile picture for 耶✌
+Profile picture for Jack
+Profile picture for QianYuu
+QianYuu
+Posted 2 months ago
+
+· 58th in this Competition
+
+"Shortened and aligned the 14 sentences with length exceeding 512, resulting in a total of 1595 pieces of data"
+
+How is this implemented?
+
+
+Reply
+
+React
+耶✌
+Topic Author
+Posted 2 months ago
+
+· 28th in this Competition
+
+I implemented this manually. Although the organizer released the file Sentences_Oare_FirstWord_LinNum.csv, I noticed that the truncation logic does not seem to include numeric characters, which prevented me from truncating sentences accurately. (It is also possible that I misunderstood the usage instructions.) Therefore, I manually truncated the translation and transliteration columns with content length exceeding 512 to achieve sentence-level alignment. This process also helped me gain a better understanding of Akkadian.
+
+The current 0.5-point improvement has boosted my confidence significantly. My next task will likely be to further optimize sentence alignment. Given my lack of computing resources and reliance on Kaggle's GPU, a 512 token limit is currently the optimal choice.:)
+
+
+Reply
+
+React
+QianYuu
+Posted 2 months ago
+
+· 58th in this Competition
+
+Thank you. I'm also studying Sentences_Oare_FirstWord_LinNum.csv and have made some attempts, but the LB has dropped. I need to take another look.
+
+
+Reply
+
+React
+Jack
+Posted 2 months ago
+
+· 13th in this Competition
+
+Same here 😅 it'll be worth it to figure out though
+
+
+Reply
+
+React
+QianYuu
+Posted 2 months ago
+
+· 58th in this Competition
+
+Your 33.0 LB is really great. I believe 33.0 is definitely not your limit. Currently, I haven't made any significant breakthroughs in sentence alignment. I'll study it some more.
+
+
+Reply
+
+React
+耶✌
+Topic Author
+Posted 2 months ago
+
+· 28th in this Competition
+
+Aligning documents with a length of over 512 characters should only serve to expand vocabulary. For score improvement, it is still necessary to truncate the corresponding erroneous sentences in the transliteration and translation columns. These errors can be easily identified using the ratio metric. Thank you for your response.:)
+
+
+Reply
+
+React
+QianYuu
+Posted 2 months ago
+
+· 58th in this Competition
+
+ Yes, I found that many character lengths didn't match. I thought it was because my character segmentation wasn't good enough, haha, turns out that just deleting those characters solved the problem.
+
+
+Reply
+
+React
+Angantyr
+Posted 2 months ago
+
+Some transliterations or translations are truncated and don't match. I made a list of the transliteration OARE IDs along with a short analysis based on the texts covering train.csv and Sentences_Oare_FirstWord_LinNum.csv.
+
+
+Reply
+
+React
+耶✌
+Topic Author
+Posted 2 months ago
+
+· 28th in this Competition
+
+Yes, direct deletion is the fastest method. However, attempting truncation allows us to retain a great deal of semantic information.
+
+
+Reply
+
+React
+Preechanon Chatthai
+Posted 2 months ago
+
+· 1262nd in this Competition
+
+i think mayby domain in test very difference train set and format text diff. i trained model by sentence level. i sentence alignment 8000 sentence can more gm in val set so high (train 80% val 20%) but submit get score 30 
+
+
+Reply
+
+React
+QianYuu
+Posted 2 months ago
+
+· 58th in this Competition
+
+My situation is similar to yours; my score is 31.6.
+
+
+Reply
+
+React
+Preechanon Chatthai
+Posted 2 months ago
+
+· 1262nd in this Competition
+
+i think preprocess and postprocess more important than model
+
+
+Reply
+
+1
+
+3 more replies
+Profile picture for Preechanon Chatthai
+Profile picture for QianYuu
+Profile picture for Gaurav Rawat
+einherjer
+Posted 2 months ago
+
+· 890th in this Competition
+
+@qifeihhh666 what is the rationale of replacing all instances of … [x], x, etc. in the transliteration column only and not in the translation column as well?
+
+
+Reply
+
+React
+耶✌
+Topic Author
+Posted 2 months ago
+
+· 28th in this Competition
+
+The translation column needs to be converted into<gap><big_gap>
+
+
+Reply
+
+React
+einherjer
+Posted a month ago
+
+· 890th in this Competition
+
+@qifeihhh666 Yes, I get that the translation needs to be converted to <gap> and <big_gap>. However, if I understood correctly, you are predicting translations with x, [x], .. (i.e. without <gap> and <big_gap>) and then as a post-processing step, you are converting the predictions with x, [x], … to <gap> and <big_gap> (am I right?).
+
+I wonder why one would do this as a post-processing step. Why not just clean the transliteration and translation before training in the first place? Is there some logic behind that?
+
+
+Reply
+
+React
+This comment has been deleted.
+
+耶✌
+Topic Author
+Posted a month ago
+
+· 28th in this Competition
+
+That was the case at the very beginning, but it’s totally different now, ever since the score of 31.3.
+
+
+Reply
+
+2
+Aaron Bornstein
+Posted 2 months ago
+
+· 28th in this Competition
+
+It's strange i tried this and dropped to from 28.3 to 27.6 I wonder what I did wrong
+
+
+Reply
+
+React
+耶✌
+Topic Author
+Posted 2 months ago
+
+· 28th in this Competition
+
+The translation column needs to be converted into <gap><big_gap>
+
+
+Reply
+
+React
+Aaron Bornstein
+Posted 2 months ago
+
+· 28th in this Competition
+
+Strange I did this though I did it for both the translation and transliteration.
+
+Then based on your comment in another notebook i did only the transliteration.
+
+Neither work for me I really wonder what i'm missing.
+
+def replace_gaps(text):
+    if pd.isna(text): 
+        return text
+
+    text = re.sub(r'\[\.{3}(?:\s+\.{3})+\]\s+\.{3}(?:\s+\.{3})+', '<big_gap>', text)
+    text = re.sub(r'\[\.{3}(?:\s+\.{3})+\]', '<big_gap>', text)
+    text = re.sub(r'\.{3}(?:\s+\.{3})+', '<big_gap>', text)
+
+    text = re.sub(r'\[x\]', '<gap>', text)
+    text = re.sub(r' x ', ' <gap> ', text)
+    text = re.sub(r'\[…\]', '<big_gap>', text)
+    text = re.sub(r'\[\.\.\.\]', '<big_gap>', text)
+    text = re.sub(r'…', '<big_gap>', text)
+    text = re.sub(r'\.\.\.', '<big_gap>', text)
+
+    return text
+
+ train_expanded = simple_sentence_aligner(train_df)
+
+ train_expanded['transliteration'] = train_expanded['transliteration'].apply(lambda x:replace_gaps(x))
+#train_expanded['translation'] = train_expanded['translation'].apply(lambda x:replace_gaps(x))
+
+ train_expanded.head()
+
+Reply
+
+React
+
+17 more replies
+Profile picture for 耶✌
+Profile picture for Aaron Bornstein
+Profile picture for QianYuu
+Profile picture for Angantyr
++2
+This comment has been deleted.
+
+Angantyr
+Posted 2 months ago
+
+The oare_id from the train.csv matches the text_uuid from the Sentences_Oare_FirstWord_LinNum.csv.
+
+
+Reply
+
+React
+耶✌
+Topic Author
+Posted 2 months ago
+
+· 28th in this Competition
+
+The oare_id from the train.csv matches the text_uuid from the Sentences_Oare_FirstWord_LinNum.csv.
+
+
+Reply
+
+React
+Sue the
+Posted 2 months ago
+
+· 471st in this Competition
+
+I got it! Thank you very much!
+
+
+Reply
+
+1

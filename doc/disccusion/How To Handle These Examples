@@ -1,0 +1,204 @@
+Skip to
+content
+Kaggle
+
+Create
+Home
+
+Competitions
+
+Datasets
+
+Models
+
+Benchmarks
+
+Game Arena
+
+Code
+
+Discussions
+
+Learn
+
+More
+
+Your Work
+
+
+Viewed
+
+Deep Past Challenge - Translate Akkadian to English
+
+
+How to get started + Competition's Official Discord
+
+
+How to handle dot h/H?
+
+
+Unicode Fractions vs Decimals: LB Score Unchanged?
+
+
+Incomplete translations
+
+
+Edited
+
+[44/50] AIMO3: Skills optional, Luck required
+
+
+Fork of [44/50] AIMO3: Skills optional, Luck requi
+
+
+Home Credit Risk (0417LGBM)＿RFE_STUDYlASSO
+
+
+th0.15ASCADE1500Surface📜: EP300
+
+
+killerantcrops200＿1500Surface📜: nnUNet train
+
+
+Bookmarks
+
+metric
+
+
+results_LAG1_251
+
+
+drop1150dataset
+
+
+drop1600dataset
+
+
+Jane Street Real-Time Market Data Forecasting
+
+
+View Active Events
+
+Search
+
+Deep Past Initiative · Featured Code Competition · 18 days to go
+
+Submit Prediction
+Deep Past Challenge - Translate Akkadian to English
+Bringing Bronze Age Voices Back to Life – Machine Translation of Old Assyrian Cuneiform
+
+
+MPWARE · 46th in this Competition · Posted 2 months ago
+How to handle dot h/H?
+Hi all,
+
+Transliteration normalization is a challenge both train set and test set. I'm entering an endless loop with ḫ and Ḫ 😁
+
+We know that test set contains h and H but not ḫ nor Ḫ
+Our train set (train.csv, same for published_text.csv) contains zero h nor H but many ḫ and Ḫ
+How to manage this headache?
+
+Convert all ḫ / Ḫ into h / H in train set, no changes on test set.
+Keep ḫ / Ḫ in train set, convert h / H to ḫ / Ḫ in test set.
+Try also variants reported here below in test set:
+# H variants
+"h,": "ḫ",
+"H,": "Ḫ",
+".h": "ḫ",
+".H": "Ḫ",
+"hh": "ḫ",
+"HH": "Ḫ",
+Any feedback on these approaches or other are welcome.
+
+@deeppast Does your normalization function convert any ḫ or Ḫ to h / H? Is it possible in Akkadian transliteration to have h / H that are not ḫ / Ḫ?
+
+
+React
+5 Comments
+Hotness
+ 
+Comment here. Be patient, be friendly, and focus on ideas. We're all here to learn and improve!
+This comment will be made public once posted.
+
+
+Post Comment
+nofreewill42
+Posted 2 months ago
+
+· 2190th in this Competition
+
+"We know that test set contains h and H but not ḫ nor Ḫ" wait what? is this true?
+
+
+Reply
+
+React
+耶✌
+Posted 2 months ago
+
+· 28th in this Competition
+
+Maybe,At least the characters published by the organizer do not show ḫ and Ḫ. there
+
+
+Reply
+
+React
+MPWARE
+Topic Author
+Posted 2 months ago
+
+· 46th in this Competition
+
+I hope, the allowed chars list has been provided by organizer.
+
+
+Reply
+
+React
+Anil Ozturk
+Posted 2 months ago
+
+· 206th in this Competition
+
+well well well 😄 have you tried any of these options?
+
+
+Reply
+
+React
+MPWARE
+Topic Author
+Posted 2 months ago
+
+· 46th in this Competition
+
+I'm trying all these but no real changes:
+
+Baseline: Keep ḫ / Ḫ in train set, no change on test set: LB=34.0
+Baseline: Keep ḫ / Ḫ in train set, option #3 (H variants) on test set: LB=34.0+
+Baseline: Keep ḫ / Ḫ in train set, option #3 (H variants) + convert remaining h / H to ḫ / Ḫ in test set: LB=34.0-
+Baseline: Keep ḫ / Ḫ in train set, convert h / H to ḫ / Ḫ in test set: LB=34.0--
+Retrain: Convert all ḫ / Ḫ into h / H in train set, no changes on test set: LB=33.5
+Last one sounds interesting but I believe it looses information because LB drops a bit. I think there is no "plain h" in the Akkadian language. Experiment#2 with the H variant alone looks better but we would need to know if the transliteration normalization converts Ḫ into .H or H, or H @deeppast ?
+
+
+Reply
+
+React
+MPWARE
+Topic Author
+Posted 2 months ago
+
+· 46th in this Competition
+
+@deeppast Any information about your dot h/H transliteration normalization would help. Let's us know if you can provide it. Thanks a lot.
+
+
+Reply
+
+React
+
+3 more replies
+Profile picture for Jack
+Profile picture for MPWARE

@@ -1,0 +1,284 @@
+Skip to
+content
+Kaggle
+
+Create
+Home
+
+Competitions
+
+Datasets
+
+Models
+
+Benchmarks
+
+Game Arena
+
+Code
+
+Discussions
+
+Learn
+
+More
+
+Your Work
+
+
+Viewed
+
+Deep Past Challenge - Translate Akkadian to English
+
+
+AI Mathematical Olympiad - Progress Prize 3
+
+
+[44/50] AIMO3: Skills optional, Luck required
+
+
+Vesuvius Challenge - Surface Detection
+
+
+Fork of [44/50] AIMO3: Skills optional, Luck requi
+
+
+Edited
+
+[44/50] AIMO3: Skills optional, Luck required
+
+
+Fork of [44/50] AIMO3: Skills optional, Luck requi
+
+
+Home Credit Risk (0417LGBM)＿RFE_STUDYlASSO
+
+
+th0.15ASCADE1500Surface📜: EP300
+
+
+killerantcrops200＿1500Surface📜: nnUNet train
+
+
+Bookmarks
+
+metric
+
+
+results_LAG1_251
+
+
+drop1150dataset
+
+
+drop1600dataset
+
+
+Jane Street Real-Time Market Data Forecasting
+
+
+View Active Events
+
+Search
+
+Deep Past Initiative · Featured Code Competition · 18 days to go
+
+Submit Prediction
+Deep Past Challenge - Translate Akkadian to English
+Bringing Bronze Age Voices Back to Life – Machine Translation of Old Assyrian Cuneiform
+
+
+Ryan Holbrook · Posted 2 months ago
+·
+Kaggle Staff
+Data Update
+Hi everyone,
+
+We just published several new supplemental data files. We'll try to add more comprehensive documentation for these in the coming days, but for now:
+
+eBL_Dictionary.csv The complete dictionary of Akkadian words from the eBL database. It collects the data provided by the URLs at eBL in the OA_Lexicon_eBL.csv file. (No need to scrape the website now!)
+resources.csv A list of resources that might be used for additional data.
+Sentences_Oare_FirstWord_LinNum.csv An aid to aligning translations at the sentence level for the data in train.csv. Indicates the first word of each sentence and its location on the tablet.
+We hope you find these useful!
+
+
+25
+12 Comments
+Hotness
+ 
+Comment here. Be patient, be friendly, and focus on ideas. We're all here to learn and improve!
+This comment will be made public once posted.
+
+
+Post Comment
+MPWARE
+Posted 2 months ago
+
+· 46th in this Competition
+
+@ryanholbrook Is the Dataset Instructions available provided correct?
+
+https://www.kaggle.com/competitions/deep-past-initiative-machine-translation/overview/dataset-instructions
+
+For deity / divinity, it reports it should be preceded by {d} but it seems to (d) instead?
+
+{d} = dingir ‘god, deity’ — d preceding non-human divine actors
+
+For instance: 004a7dbd-57ce-46f8-9691-409be61c676e
+
+KIŠIB ma-nu-ba-lúm-a-šur DUMU ṣí-lá-(d)IM KIŠIB šu-(d)EN.LÍL DUMU ma-nu-ki-a-šur KIŠIB MAN-a-šur DUMU a-ta-a
+Seal of Mannum-balum-Aššur son of Ṣilli-Adad, seal of Šu-Illil son of Mannum-kī-Aššur, seal of Puzur-Aššur son of Ataya.
+Also, it reports:
+
+[ x ] gap
+… big_gap
+[… …] big_gap
+But we also have […] alone and for x, we could have x x or x x x and more.
+
+Could you clarify?
+
+Thanks.
+
+
+Reply
+
+React
+Aneesh
+Posted 2 months ago
+
+· 276th in this Competition
+
+@mpware Shall we team-up?
+
+
+Reply
+
+React
+MPWARE
+Posted 2 months ago
+
+· 46th in this Competition
+
+No, it's too early.
+
+
+Reply
+
+React
+This comment has been deleted.
+
+Adam Anderson
+Competition Host
+Posted 2 months ago
+
+Thank you for posting this MPWARE. You're correct in identifying some inconsistencies in the dataset, where in some cases the determinative has parentheses instead of curly brackets. Also some of the broken signs x x slipped through our normalization efforts. We recommend making those replacements for consistency. Thank you again for your post!
+
+
+Reply
+
+React
+MPWARE
+Posted 2 months ago
+
+· 46th in this Competition
+
+Thanks, in fact in train.csv it's () and in published_texts.csv it's {}. The published_texts.csv "transliteration" from "transliteration_orig" has gap+ big_gap alignment wrong for around 200 rows but it's not a real problem. Even a few "transliteration_orig" already come with big_gap, for instance: bf95c240-a277-4427-ae93-cc5602b44fdf
+
+{large break} … x … ú-lá-pá-at … ni lá i-ta-na x na-ma … a-wa-tim … a-bi a-ta be-li a-ta … a-dí … x É ba … tí x … < big_gap > {large break}
+
+
+Reply
+
+React
+einherjer
+Posted 2 months ago
+
+· 890th in this Competition
+
+As per Sentences_Oare_FirstWord_LinNum.csv, sentence_uuid = "f3e05936-d8c0-4a2b-bb21-3079a9ab90ae" (text_uuid: "3edc936a-c851-4ea9-9d0c-35388bc61288") has first_word_number=35 ("i-na"). However on checking the oare_id, I see "i-na" at positions 30 and 36 (29 and 35 with 0-indexing). Is there a mistake in the dataset or am I missing something with counting the words? The transliteration text is as follows:
+
+a-na … ù a-lá-ḫi-im qí-bi-ma um-ma en-um-a-šùr-ma a-na a-lá-ḫi-im qí-bi-ma a-dí ša um-me-a-ni ša a-bi-ni tí-ir-tí a-dí ma-lá ù ší-ni-šu i-li-kà-kum-ma nu-za-kà-nim ù a-na … x ša qá-sú-nu iš-ku-nu-ni i-na na-áp-tù ḫa-ra-nim ú x x i-na wa-ar-ki-tim ki-ma ṣú-ḫa-ru iš-tù ša-lá-tù-ar im-qú-tù-ni-ni-ma KÙ.BABBAR mì-ma lá ub-lu-ni-ni ú a-ṣé-er x x x tù-ša-áš-ni-ú x x x x-ni um-me-a-x … (2 broken lines) (2 broken lines) (3 broken lines) ù wa-ar-kà-sà ša ni-ša-me-ú … URUDU i-sà-ri-du-šu-ma a-na KÙ.BABBAR i-tù-ar a-wa-tum iš-tí ma-ma-ḫi-ir i-bi-tí-iq KÙ.BABBAR 1 GÍN ša ú-šé-ṣí-ú i ma-aḫ-ri-šu-nu a-ša-kán URUDU ša ri šu 2 ANŠE.ḪI.A ṣa-lá-mì 10 i-lá-tim ú ú-nu-sú-nu šé-ep-IŠTAR i-ra-dí-a-ku-nu-tí a-ṣé-er x ma-na ša a-ma-kam i-za-zu-ni x 3 GÚ URUDU KI ma-ma-ḫi-ir ša ku-a-tí x SIG₅ ša e-zi-ba-ku-nu-tí-ni [...]
+I am not able to align the first word number with the first_word spelling for about 20 to 25 sentences. Any hints as to what's going on here @deeppast ? Should I be collapsing all the multiple x's or something like that?
+
+
+Reply
+
+React
+Angantyr
+Posted 2 months ago
+
+The gaps should be collapsed to <gap> (with x, [x], etc.) and <big_gap> (with several x, … or a mixture of those) as mentioned in "Gaps, damage markers, and parallel alignment": https://www.kaggle.com/competitions/deep-past-initiative-machine-translation/discussion/665209.
+
+EDIT: I started digging into the issue and see something wrong probably with the gap normalization.
+
+
+Reply
+
+React
+einherjer
+Posted 2 months ago
+
+· 890th in this Competition
+
+Thanks. I am aware of that discussion. It still won’t find „i-na“ at position 35 the way i see it. Did it work for you @angantyr ?
+
+
+Reply
+
+React
+
+3 more replies
+Profile picture for einherjer
+Profile picture for Angantyr
+automatylicza
+Posted 2 months ago
+
+· 1073rd in this Competition
+
+@ryanholbrook @deeppast I noticed that after matching text_uuid from Sentences_Oare_FirstWord_LinNum.csv with oare_id from train.csv, only 253 out of 1,561 documents (16.2%) have sentence-level alignment data available. The remaining 1,308 documents from train.csv don't have corresponding entries in Sentences_Oare.
+
+Are there plans to provide sentence-level alignment for the remaining train documents? Thank you for your help!
+
+
+Reply
+
+React
+Adam Anderson
+Competition Host
+Posted 2 months ago
+
+Unfortunately, what we posted is all that exists at this time. A significant part of this challenge is to assemble all useful datasets for the purpose of machine translation tools for Old Assyrian. This collective effort will be a novel contribution and a first for this dialect of Akkadian. Thank you for your collective efforts toward this goal!
+
+
+Reply
+
+React
+
+3 more replies
+Profile picture for Jack
+Profile picture for Aaron Bornstein
+Profile picture for MPWARE
+Fernandosr85
+Posted 2 months ago
+
+· 2133rd in this Competition
+
+Thank you for releasing the new supplemental datasets — they are extremely helpful.
+
+I noticed that TPU acceleration is currently disabled for this competition in Kaggle notebooks. I would like to ask whether it would be possible to enable TPU support.
+
+
+Reply
+
+React
+Khushi Yadav
+Posted 2 months ago
+
+Thank you for releasing the new supplemental datasets
+
+
+Reply
+
+React
+Rules accepted. Good luck!
+https://storage.googleapis.com/kaggle-organizations/5166/thumbnail.jpg?t=2025-07-01-14-40-22
