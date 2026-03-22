@@ -21,6 +21,7 @@ dependencies = [
     "peft>=0.10.0",
     "bitsandbytes>=0.43.0",
     "sentence-transformers>=3.0.0",
+    "wandb",
 ]
 
 [tool.uv]
